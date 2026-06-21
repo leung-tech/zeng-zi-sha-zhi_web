@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>曾子殺豬 - 互動圖解教學簡報</title>
+    <!-- 引入 Tailwind CSS 進行現代化且響應式排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #cbd5e1;
+            touch-action: manipulation;
+        }
+        .sen-slide-bg {
+            background-color: #FAF8F5; 
+        }
+        
+        /* 雙色高對比重點標示 (只保留動詞和名詞) */
+        .hl-action {
+            background-color: #fee2e2;
+            color: #dc2626;
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.4rem;
+            border-bottom: 3px solid #f87171;
+            font-weight: 700;
+        }
+        .hl-object {
+            background-color: #dbeafe;
+            color: #2563eb;
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.4rem;
+            border-bottom: 3px solid #60a5fa;
+            font-weight: 700;
+        }
+
+        /* 互動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+        @keyframes bounce-small {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .animate-bounce-small {
+            animation: bounce-small 0.6s infinite;
+        }
+        .btn-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-bottom-width: 4px;
+            transition: all 0.1s ease-in-out;
+        }
+        .btn-shadow:active {
+            border-bottom-width: 0px;
+            transform: translateY(4px);
+        }
+        
+        /* 自訂滾動條 */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-2 md:p-6 overflow-x-hidden select-none">
+
+<!-- 簡報主容器 -->
+<div class="relative w-full max-w-[1280px] lg:aspect-[16/9] lg:h-[72vh] min-h-[85vh] lg:min-h-0 sen-slide-bg rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden flex flex-col justify-between border-4 border-slate-400">
+    
+    <!-- 頂部結構化導航進度條 -->
+    <div class="w-full bg-slate-800 text-white px-4 md:px-8 py-3 flex flex-col sm:flex-row items-center justify-between z-10 shadow-md gap-3 sm:gap-0">
+        <div class="flex items-center space-x-3 w-full sm:w-auto justify-center sm:justify-start">
+            <span class="bg-blue-600 text-xs md:text-sm px-3 py-1 rounded-md font-bold shadow-inner whitespace-nowrap">中一中文</span>
+            <span class="text-lg md:text-xl font-bold tracking-wider whitespace-nowrap">《曾子殺豬》</span>
+        </div>
+        <div class="flex items-center space-x-3 md:space-x-5 text-xs md:text-sm overflow-x-auto w-full sm:w-auto hide-scrollbar pb-1 sm:pb-0" id="progress-indicator">
+            <span class="progress-step opacity-100 flex items-center gap-1 font-bold text-blue-400 whitespace-nowrap" data-step="1"><i class="fa-solid fa-house"></i> <span class="hidden md:inline">1. 開首</span></span>
+            <span class="progress-step opacity-40 flex items-center gap-1 whitespace-nowrap" data-step="2"><i class="fa-solid fa-face-sad-tear"></i> <span class="hidden md:inline">2. 引起動機</span></span>
+            <span class="progress-step opacity-40 flex items-center gap-1 whitespace-nowrap" data-step="3"><i class="fa-solid fa-book-open"></i> <span class="hidden md:inline">3. 文言解碼</span></span>
+            <span class="progress-step opacity-40 flex items-center gap-1 whitespace-nowrap" data-step="4"><i class="fa-solid fa-film"></i> <span class="hidden md:inline">4. 動畫劇場</span></span>
+            <span class="progress-step opacity-40 flex items-center gap-1 whitespace-nowrap" data-step="5"><i class="fa-solid fa-scale-balanced"></i> <span class="hidden md:inline">5. 態度對比</span></span>
+            <span class="progress-step opacity-40 flex items-center gap-1 whitespace-nowrap" data-step="6"><i class="fa-solid fa-route"></i> <span class="hidden md:inline">6. 故事地圖</span></span>
+            <span class="progress-step opacity-40 flex items-center gap-1 whitespace-nowrap" data-step="7"><i class="fa-solid fa-gamepad"></i> <span class="hidden md:inline">7. 互動練習</span></span>
+        </div>
+    </div>
+
+    <!-- 中間主要內容區 -->
+    <div class="flex-grow flex items-center justify-center p-4 md:p-8 lg:p-10 relative overflow-y-auto overflow-x-hidden">
+        
+        <div id="slide-1" class="slide-content w-full h-full flex flex-col items-center justify-center text-center pb-10 lg:pb-0">
+            <div class="space-y-4 mb-6 md:mb-8 mt-6 lg:mt-0">
+                <span class="bg-red-100 text-red-700 text-lg md:text-2xl font-bold px-4 md:px-6 py-2 rounded-full border-2 border-red-300 shadow-sm inline-flex items-center">
+                    <i class="fa-solid fa-star mr-2 text-amber-500"></i> 經典儒家故事
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-slate-800 tracking-widest mb-6 md:mb-8 drop-shadow-sm">曾子殺豬</h1>
+            <p class="text-2xl md:text-4xl text-slate-600 font-medium tracking-widest mb-8 md:mb-12 bg-white/50 px-6 md:px-8 py-3 md:py-4 rounded-2xl border border-slate-200">言而有信，父母身教</p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-16 mt-4">
+                <div class="flex flex-col items-center">
+                    <i class="fa-solid fa-handshake-angle text-6xl md:text-8xl text-blue-600 mb-2 md:mb-4 drop-shadow-md"></i>
+                    <span class="text-lg md:text-xl font-bold text-slate-500">一諾千金</span>
+                </div>
+                <div class="text-4xl md:text-6xl text-slate-300 font-light hidden md:block">✕</div>
+                <div class="text-4xl text-slate-300 font-light block md:hidden"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="flex flex-col items-center">
+                    <span class="text-6xl md:text-8xl drop-shadow-md">🐖</span>
+                    <span class="text-lg md:text-xl font-bold text-slate-500 mt-2 md:mt-4">一頭大豬</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-2" class="slide-content w-full h-full hidden flex flex-col">
+            <div class="mb-4 lg:mb-0">
+                <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 border-l-4 md:border-l-8 border-blue-600 pl-3 md:pl-4 mb-2">生活情境：說好的禮物呢？</h2>
+                <p class="text-base md:text-xl text-slate-500">試設身處地想像以下情況：</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 my-auto pb-8 lg:pb-0">
+                <div class="bg-white p-6 md:p-8 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-center space-y-4 md:space-y-6">
+                    <div class="flex items-center space-x-3 md:space-x-4 text-emerald-600 text-xl md:text-2xl font-bold bg-emerald-50 p-3 md:p-4 rounded-xl">
+                        <i class="fa-solid fa-gift text-2xl md:text-4xl animate-pulse"></i>
+                        <span>爸媽承諾：</span>
+                    </div>
+                    <p class="text-lg md:text-2xl text-slate-700 font-medium leading-relaxed px-2 md:px-4">「這週末如果表現好，我就帶你去主題樂園玩！」</p>
+                    <div class="flex items-center space-x-3 md:space-x-4 text-red-500 text-xl md:text-2xl font-bold bg-red-50 p-3 md:p-4 rounded-xl">
+                        <i class="fa-solid fa-circle-xmark text-2xl md:text-4xl"></i>
+                        <span>到了週末卻說：</span>
+                    </div>
+                    <p class="text-lg md:text-2xl text-slate-700 font-medium leading-relaxed px-2 md:px-4">「哎呀，我只是跟你<strong class="text-red-600 text-2xl md:text-3xl">開玩笑</strong>敷衍你的，不去了！」</p>
+                </div>
+                
+                <div class="bg-blue-50 p-6 md:p-8 rounded-3xl border-2 border-blue-200 flex flex-col justify-between">
+                    <h3 class="text-xl md:text-2xl font-bold text-blue-800 text-center mb-4 md:mb-6">這時候，你的心情是怎樣的？</h3>
+                    <div class="grid grid-cols-2 gap-3 md:gap-6">
+                        <button onclick="selectEmotion('angry', this)" class="emotion-btn btn-shadow flex flex-col items-center justify-center p-3 md:p-6 bg-white rounded-2xl border-slate-300 hover:border-red-500 hover:bg-red-50 transition-all">
+                            <span class="text-4xl md:text-6xl mb-2 md:mb-3">😡</span>
+                            <span class="text-sm md:text-xl font-bold text-slate-700">極度憤怒</span>
+                        </button>
+                        <button onclick="selectEmotion('sad', this)" class="emotion-btn btn-shadow flex flex-col items-center justify-center p-3 md:p-6 bg-white rounded-2xl border-slate-300 hover:border-blue-500 hover:bg-blue-50 transition-all">
+                            <span class="text-4xl md:text-6xl mb-2 md:mb-3">😢</span>
+                            <span class="text-sm md:text-xl font-bold text-slate-700">十分傷心</span>
+                        </button>
+                        <button onclick="selectEmotion('mistrust', this)" class="emotion-btn btn-shadow flex flex-col items-center justify-center p-3 md:p-6 bg-white rounded-2xl border-slate-300 hover:border-amber-500 hover:bg-amber-50 transition-all">
+                            <span class="text-4xl md:text-6xl mb-2 md:mb-3">😒</span>
+                            <span class="text-sm md:text-xl font-bold text-slate-700">不再信任</span>
+                        </button>
+                        <button onclick="selectEmotion('whatever', this)" class="emotion-btn btn-shadow flex flex-col items-center justify-center p-3 md:p-6 bg-white rounded-2xl border-slate-300 hover:border-slate-500 hover:bg-slate-100 transition-all">
+                            <span class="text-4xl md:text-6xl mb-2 md:mb-3">😐</span>
+                            <span class="text-sm md:text-xl font-bold text-slate-700">毫無期望</span>
+                        </button>
+                    </div>
+                    <div id="emotion-feedback" class="text-center text-sm md:text-xl font-bold text-slate-700 mt-4 md:mt-6 min-h-[40px] md:h-10 bg-white/50 rounded-lg p-2 flex items-center justify-center">請點擊上方按鈕</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 全新設計：左右分頁版的全文解析 -->
+        <div id="slide-3" class="slide-content w-full h-full hidden flex flex-col overflow-hidden">
+            <div class="mb-3 lg:mb-4 shrink-0">
+                <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 border-l-4 md:border-l-8 border-blue-600 pl-3 md:pl-4 mb-2">課文解碼：全文賞析</h2>
+                <p class="text-base md:text-xl text-slate-500">左右對照，精確掌握詞意（<span class="text-red-600 font-bold">紅色=動詞</span>，<span class="text-blue-600 font-bold">藍色=名詞</span>）：</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-4 md:gap-6 h-full min-h-0 pb-2">
+                <!-- 左側：全文區 (加入滾動條) -->
+                <div class="w-full lg:w-[60%] bg-white p-5 md:p-8 rounded-3xl border-2 border-slate-200 shadow-sm overflow-y-auto custom-scrollbar flex flex-col space-y-6">
+                    <p class="text-xl md:text-[28px] font-bold leading-loose md:leading-[2.2] text-slate-800 tracking-wider">
+                        曾子之妻<span class="hl-action">適</span>市，其子隨之而泣。其母曰：「女還，顧<span class="hl-action">反</span>為女殺<span class="hl-object">彘</span>。」
+                    </p>
+                    <p class="text-xl md:text-[28px] font-bold leading-loose md:leading-[2.2] text-slate-800 tracking-wider border-t-2 border-slate-100 pt-5">
+                        妻<span class="hl-action">適</span>市來，曾子欲捕<span class="hl-object">彘</span>殺之，妻<span class="hl-action">止</span>之曰：「特與嬰兒<span class="hl-action">戲</span>耳。」
+                    </p>
+                    <p class="text-xl md:text-[28px] font-bold leading-loose md:leading-[2.2] text-slate-800 tracking-wider border-t-2 border-slate-100 pt-5">
+                        曾子曰：「嬰兒非與<span class="hl-action">戲</span>也。嬰兒非有知也，待父母而學者也，聽父母之教。今子<span class="hl-action">欺</span>之，是教子<span class="hl-action">欺</span>也。母<span class="hl-action">欺</span>子，子而不信其母，非以成教也。」遂烹<span class="hl-object">彘</span>也。
+                    </p>
+                </div>
+                
+                <!-- 右側：字詞解釋詞典區 (使用網格緊湊排版) -->
+                <div class="w-full lg:w-[40%] flex flex-col gap-3 overflow-y-auto custom-scrollbar pr-1">
+                    <div class="bg-red-50 p-4 rounded-2xl border-l-[6px] border-red-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="hl-action text-xl md:text-2xl">適</span>
+                            <span class="text-lg md:text-xl font-bold text-slate-700">前往、去</span>
+                        </div>
+                        <span class="text-xs text-red-600 font-bold bg-white px-2 py-1 rounded border border-red-200">動詞</span>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-2xl border-l-[6px] border-red-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="hl-action text-xl md:text-2xl">反</span>
+                            <span class="text-lg md:text-xl font-bold text-slate-700">同「返」</span>
+                        </div>
+                        <span class="text-xs text-red-600 font-bold bg-white px-2 py-1 rounded border border-red-200">動詞</span>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-2xl border-l-[6px] border-blue-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="hl-object text-xl md:text-2xl">彘</span>
+                            <span class="text-lg md:text-xl font-bold text-slate-700">豬</span>
+                        </div>
+                        <span class="text-xs text-blue-600 font-bold bg-white px-2 py-1 rounded border border-blue-200">名詞</span>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-2xl border-l-[6px] border-red-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="hl-action text-xl md:text-2xl">止</span>
+                            <span class="text-lg md:text-xl font-bold text-slate-700">阻止</span>
+                        </div>
+                        <span class="text-xs text-red-600 font-bold bg-white px-2 py-1 rounded border border-red-200">動詞</span>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-2xl border-l-[6px] border-red-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="hl-action text-xl md:text-2xl">戲</span>
+                            <span class="text-lg md:text-xl font-bold text-slate-700">開玩笑</span>
+                        </div>
+                        <span class="text-xs text-red-600 font-bold bg-white px-2 py-1 rounded border border-red-200">動詞</span>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-2xl border-l-[6px] border-red-500 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="hl-action text-xl md:text-2xl">欺</span>
+                            <span class="text-lg md:text-xl font-bold text-slate-700">欺騙</span>
+                        </div>
+                        <span class="text-xs text-red-600 font-bold bg-white px-2 py-1 rounded border border-red-200">動詞</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-4" class="slide-content w-full h-full hidden flex flex-col overflow-hidden">
+            <div class="mb-4 lg:mb-2 shrink-0">
+                <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 border-l-4 md:border-l-8 border-blue-600 pl-3 md:pl-4 mb-2">動畫劇場：曾子殺豬</h2>
+                <p class="text-base md:text-xl text-slate-500">點擊下方按鈕，觀看故事的發展過程：</p>
+            </div>
+            
+            <!-- 劇場舞台：設定了絕對高度，徹底解決高度塌陷與佈景消失問題 -->
+            <div id="theater-stage" class="w-full h-[250px] md:h-[350px] lg:h-[380px] shrink-0 bg-sky-50 border-4 md:border-[6px] border-slate-700 rounded-2xl md:rounded-3xl relative overflow-hidden my-2 shadow-inner">
+                <!-- 佈景 (天空與草地) -->
+                <div class="absolute inset-0 bg-gradient-to-b from-blue-100 to-white opacity-80 pointer-events-none"></div>
+                <div class="absolute bottom-0 w-full h-[25%] bg-green-200 border-t-4 border-green-400 z-0"></div>
+                
+                <!-- 角色與道具 -->
+                <div id="char-mom" class="absolute left-[10%] bottom-[15%] text-5xl md:text-[80px] transition-all duration-1000 ease-in-out z-20">👩</div>
+                <div id="char-boy" class="absolute left-[10%] bottom-[15%] text-4xl md:text-[70px] transition-all duration-500 z-10 opacity-0">👦</div>
+                <div id="char-dad" class="absolute right-[-30%] bottom-[15%] text-5xl md:text-[80px] transition-all duration-1000 z-20">👨</div>
+                <div id="prop-pig" class="absolute left-[65%] bottom-[15%] text-5xl md:text-[80px] transition-all duration-1000 opacity-0 z-10">🐖</div>
+                
+                <!-- 對話框 -->
+                <div id="bubble-mom" class="absolute left-[5%] md:left-[20%] top-[10%] bg-white border-2 md:border-4 border-slate-300 rounded-xl p-2 md:p-4 shadow-lg opacity-0 transition-opacity duration-300 text-sm md:text-2xl z-30 font-bold text-slate-700 max-w-[200px] md:max-w-none">💭 回來殺豬給你吃！</div>
+                <div id="bubble-dad" class="absolute right-[5%] md:right-[20%] top-[10%] bg-white border-2 md:border-4 border-red-300 rounded-xl p-2 md:p-4 shadow-lg opacity-0 transition-opacity duration-300 text-sm md:text-2xl z-30 font-bold text-red-600 max-w-[200px] md:max-w-none">🔪 不能欺騙小孩！</div>
+            </div>
+            
+            <!-- 控制面板：手機端支援水平滾動 -->
+            <div class="flex overflow-x-auto hide-scrollbar pt-2 justify-start md:justify-center space-x-3 md:space-x-6 w-full shrink-0">
+                <button onclick="playScene(1)" class="btn-shadow flex-shrink-0 bg-blue-100 hover:bg-blue-200 border-blue-300 text-blue-800 font-bold py-2 md:py-3 px-4 md:px-6 rounded-xl text-sm md:text-xl flex items-center"><i class="fa-solid fa-play mr-2"></i> 1. 哭鬧</button>
+                <button onclick="playScene(2)" class="btn-shadow flex-shrink-0 bg-blue-100 hover:bg-blue-200 border-blue-300 text-blue-800 font-bold py-2 md:py-3 px-4 md:px-6 rounded-xl text-sm md:text-xl flex items-center"><i class="fa-solid fa-play mr-2"></i> 2. 敷衍</button>
+                <button onclick="playScene(3)" class="btn-shadow flex-shrink-0 bg-blue-100 hover:bg-blue-200 border-blue-300 text-blue-800 font-bold py-2 md:py-3 px-4 md:px-6 rounded-xl text-sm md:text-xl flex items-center"><i class="fa-solid fa-play mr-2"></i> 3. 執刀</button>
+                <button onclick="playScene(4)" class="btn-shadow flex-shrink-0 bg-emerald-100 hover:bg-emerald-200 border-emerald-300 text-emerald-800 font-bold py-2 md:py-3 px-4 md:px-6 rounded-xl text-sm md:text-xl flex items-center"><i class="fa-solid fa-flag-checkered mr-2"></i> 4. 立信</button>
+            </div>
+        </div>
+
+        <div id="slide-5" class="slide-content w-full h-full hidden flex flex-col">
+            <div class="mb-4 lg:mb-0">
+                <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 border-l-4 md:border-l-8 border-blue-600 pl-3 md:pl-4 mb-2">角色對比：戲言 vs 真心</h2>
+                <p class="text-base md:text-xl text-slate-500">面對承諾，曾子夫妻截然不同的價值觀：</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 my-auto pb-8 lg:pb-0">
+                <div class="bg-amber-50/80 p-5 md:p-8 rounded-3xl border-[3px] md:border-4 border-dashed border-amber-300 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2 md:mb-4">
+                        <div class="flex items-center space-x-2 md:space-x-4">
+                            <span class="text-3xl md:text-5xl">😅</span>
+                            <h3 class="text-xl md:text-3xl font-black text-amber-800">妻子：隨口敷衍</h3>
+                        </div>
+                        <span class="bg-amber-200 text-amber-900 text-xs md:text-sm px-2 md:px-3 py-1 rounded font-bold whitespace-nowrap ml-2">反對身教</span>
+                    </div>
+                    <div class="my-2 md:my-4 bg-white p-4 md:p-6 rounded-2xl border-2 border-amber-200 shadow-sm">
+                        <p class="text-xl md:text-3xl font-bold text-slate-800 mb-1 md:mb-2">「特與嬰兒戲耳。」</p>
+                        <p class="text-sm md:text-xl text-slate-500">（我只不過是跟小孩子開開玩笑罷了。）</p>
+                    </div>
+                    <div class="space-y-2 md:space-y-4 mt-2">
+                        <p class="text-sm md:text-xl text-slate-700 flex items-start md:items-center gap-2 md:gap-3">
+                            <i class="fa-solid fa-triangle-exclamation text-lg md:text-2xl text-amber-500 mt-1 md:mt-0"></i> 認為小孩子無知，可以隨意欺騙。
+                        </p>
+                        <p class="text-sm md:text-xl text-slate-700 flex items-start md:items-center gap-2 md:gap-3">
+                            <i class="fa-solid fa-triangle-exclamation text-lg md:text-2xl text-amber-500 mt-1 md:mt-0"></i> 重視眼前的經濟利益（豬很貴）。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-50/80 p-5 md:p-8 rounded-3xl border-[3px] md:border-4 border-emerald-400 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2 md:mb-4">
+                        <div class="flex items-center space-x-2 md:space-x-4">
+                            <span class="text-3xl md:text-5xl">😠</span>
+                            <h3 class="text-xl md:text-3xl font-black text-emerald-800">曾子：嚴肅守信</h3>
+                        </div>
+                        <span class="bg-emerald-200 text-emerald-900 text-xs md:text-sm px-2 md:px-3 py-1 rounded font-bold whitespace-nowrap ml-2">極重身教</span>
+                    </div>
+                    <div class="my-2 md:my-4 bg-white p-4 md:p-6 rounded-2xl border-2 border-emerald-200 shadow-sm">
+                        <p class="text-xl md:text-3xl font-bold text-slate-800 mb-1 md:mb-2">「今子欺之，是教子欺也。」</p>
+                        <p class="text-sm md:text-xl text-slate-500">（現在你欺騙他，就等同於在教他騙人。）</p>
+                    </div>
+                    <div class="space-y-2 md:space-y-4 mt-2">
+                        <p class="text-sm md:text-xl text-slate-700 flex items-start md:items-center gap-2 md:gap-3">
+                            <i class="fa-solid fa-square-check text-lg md:text-2xl text-emerald-600 mt-1 md:mt-0"></i> 父母是一面鏡子，孩子隨時在模仿。
+                        </p>
+                        <p class="text-sm md:text-xl text-slate-700 flex items-start md:items-center gap-2 md:gap-3">
+                            <i class="fa-solid fa-square-check text-lg md:text-2xl text-emerald-600 mt-1 md:mt-0"></i> 誠信的價值大於一頭豬的價值。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-6" class="slide-content w-full h-full hidden flex flex-col">
+            <div class="mb-4 lg:mb-0">
+                <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 border-l-4 md:border-l-8 border-blue-600 pl-3 md:pl-4 mb-2">情節邏輯：故事地圖</h2>
+                <p class="text-base md:text-xl text-slate-500">點擊每個板塊，溫習故事的起承轉合：</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 items-stretch my-auto pb-8 lg:pb-0">
+                <div onclick="revealPlot(1, this)" class="plot-card btn-shadow cursor-pointer p-5 md:p-8 bg-white border-2 md:border-4 border-slate-200 rounded-2xl md:rounded-3xl flex flex-row lg:flex-col items-center text-left lg:text-center transition-all">
+                    <span class="flex-shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-slate-200 text-slate-700 font-black flex items-center justify-center text-xl md:text-2xl mr-4 lg:mr-0 lg:mb-6">起</span>
+                    <div class="w-full">
+                        <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-slate-800 mb-1 lg:mb-4">1. 兒子哭鬧</h3>
+                        <div class="plot-hidden-text lg:opacity-0 lg:h-0 transition-all duration-300 text-sm md:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium block lg:hidden">
+                            點擊展開情節...
+                        </div>
+                        <div class="plot-revealed-text hidden text-sm md:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium">
+                            媽媽出門，兒子不捨哭泣。
+                        </div>
+                    </div>
+                </div>
+                
+                <div onclick="revealPlot(2, this)" class="plot-card btn-shadow cursor-pointer p-5 md:p-8 bg-white border-2 md:border-4 border-slate-200 rounded-2xl md:rounded-3xl flex flex-row lg:flex-col items-center text-left lg:text-center transition-all">
+                    <span class="flex-shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-slate-200 text-slate-700 font-black flex items-center justify-center text-xl md:text-2xl mr-4 lg:mr-0 lg:mb-6">承</span>
+                    <div class="w-full">
+                        <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-slate-800 mb-1 lg:mb-4">2. 許下承諾</h3>
+                        <div class="plot-hidden-text lg:opacity-0 lg:h-0 transition-all duration-300 text-sm md:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium block lg:hidden">
+                            點擊展開情節...
+                        </div>
+                        <div class="plot-revealed-text hidden text-sm md:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium">
+                            媽媽答應：「回來殺豬給你吃！」
+                        </div>
+                    </div>
+                </div>
+                
+                <div onclick="revealPlot(3, this)" class="plot-card btn-shadow cursor-pointer p-5 md:p-8 bg-white border-2 md:border-4 border-slate-200 rounded-2xl md:rounded-3xl flex flex-row lg:flex-col items-center text-left lg:text-center transition-all">
+                    <span class="flex-shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-full text-red-600 bg-red-100 border-2 border-red-300 font-black flex items-center justify-center text-xl md:text-2xl mr-4 lg:mr-0 lg:mb-6 lg:animate-pulse">轉</span>
+                    <div class="w-full">
+                        <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-slate-800 mb-1 lg:mb-4">3. 曾子執刀</h3>
+                        <div class="plot-hidden-text lg:opacity-0 lg:h-0 transition-all duration-300 text-sm md:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium block lg:hidden">
+                            點擊展開情節...
+                        </div>
+                        <div class="plot-revealed-text hidden text-sm md:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium">
+                            妻子說開玩笑，曾子反對並殺豬。
+                        </div>
+                    </div>
+                </div>
+                
+                <div onclick="revealPlot(4, this)" class="plot-card btn-shadow cursor-pointer p-5 md:p-8 bg-white border-2 md:border-4 border-slate-200 rounded-2xl md:rounded-3xl flex flex-row lg:flex-col items-center text-left lg:text-center transition-all">
+                    <span class="flex-shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-slate-200 text-slate-700 font-black flex items-center justify-center text-xl md:text-2xl mr-4 lg:mr-0 lg:mb-6">合</span>
+                    <div class="w-full">
+                        <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-slate-800 mb-1 lg:mb-4">4. 成功立信</h3>
+                        <div class="plot-hidden-text lg:opacity-0 lg:h-0 transition-all duration-300 text-sm md:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium block lg:hidden">
+                            點擊展開情節...
+                        </div>
+                        <div class="plot-revealed-text hidden text-sm md:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium">
+                            真的殺豬，在孩子面前建立「誠信」。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 更新了互動練習內容以配對第3頁 -->
+        <div id="slide-7" class="slide-content w-full h-full hidden flex flex-col">
+            <div class="mb-4 lg:mb-0">
+                <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 border-l-4 md:border-l-8 border-blue-600 pl-3 md:pl-4 mb-2">任務：核心詞義配對</h2>
+                <p class="text-sm md:text-xl text-slate-500">先點選<span class="font-bold text-blue-600">字詞</span>，再點選正確的<span class="font-bold text-amber-600">解釋</span>：</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row justify-between items-center my-auto lg:px-10 space-y-4 lg:space-y-0 lg:space-x-8 pb-8 lg:pb-0">
+                <!-- 左側：字詞 -->
+                <div class="grid grid-cols-2 lg:grid-cols-1 gap-3 md:gap-6 w-full lg:w-[30%]">
+                    <button onclick="selectWordBtn(this, '適')" class="word-btn btn-shadow w-full bg-white border-[3px] md:border-4 border-slate-200 text-2xl md:text-4xl font-bold py-3 md:py-5 rounded-xl md:rounded-2xl hover:border-blue-400 transition-all text-red-600">適</button>
+                    <button onclick="selectWordBtn(this, '彘')" class="word-btn btn-shadow w-full bg-white border-[3px] md:border-4 border-slate-200 text-2xl md:text-4xl font-bold py-3 md:py-5 rounded-xl md:rounded-2xl hover:border-blue-400 transition-all text-blue-600">彘</button>
+                    <button onclick="selectWordBtn(this, '戲')" class="word-btn btn-shadow w-full bg-white border-[3px] md:border-4 border-slate-200 text-2xl md:text-4xl font-bold py-3 md:py-5 rounded-xl md:rounded-2xl hover:border-blue-400 transition-all text-red-600">戲</button>
+                    <button onclick="selectWordBtn(this, '欺')" class="word-btn btn-shadow w-full bg-white border-[3px] md:border-4 border-slate-200 text-2xl md:text-4xl font-bold py-3 md:py-5 rounded-xl md:rounded-2xl hover:border-blue-400 transition-all text-red-600">欺</button>
+                </div>
+                
+                <!-- 中間裝飾箭頭 -->
+                <div class="text-4xl md:text-6xl text-slate-300 font-light flex flex-row lg:flex-col space-x-4 lg:space-x-0 lg:space-y-4 rotate-90 lg:rotate-0 my-2 lg:my-0">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </div>
+                
+                <!-- 右側：解釋 (打亂順序) -->
+                <div class="space-y-3 md:space-y-6 w-full lg:w-[55%]">
+                    <button onclick="selectMeaningBtn(this, '戲')" class="meaning-btn btn-shadow w-full bg-white border-[3px] md:border-4 border-slate-200 text-lg md:text-2xl font-bold py-3 md:py-5 px-4 md:px-6 rounded-xl md:rounded-2xl hover:border-amber-400 transition-all text-left flex items-center">
+                        <span class="bg-slate-100 px-2 md:px-3 py-1 rounded-lg mr-3 text-slate-500 flex-shrink-0">A</span> <span class="flex-grow">開玩笑 (動詞)</span>
+                    </button>
+                    <button onclick="selectMeaningBtn(this, '適')" class="meaning-btn btn-shadow w-full bg-white border-[3px] md:border-4 border-slate-200 text-lg md:text-2xl font-bold py-3 md:py-5 px-4 md:px-6 rounded-xl md:rounded-2xl hover:border-amber-400 transition-all text-left flex items-center">
+                        <span class="bg-slate-100 px-2 md:px-3 py-1 rounded-lg mr-3 text-slate-500 flex-shrink-0">B</span> <span class="flex-grow">前往、去 (動詞)</span>
+                    </button>
+                    <button onclick="selectMeaningBtn(this, '欺')" class="meaning-btn btn-shadow w-full bg-white border-[3px] md:border-4 border-slate-200 text-lg md:text-2xl font-bold py-3 md:py-5 px-4 md:px-6 rounded-xl md:rounded-2xl hover:border-amber-400 transition-all text-left flex items-center">
+                        <span class="bg-slate-100 px-2 md:px-3 py-1 rounded-lg mr-3 text-slate-500 flex-shrink-0">C</span> <span class="flex-grow">欺騙 (動詞)</span>
+                    </button>
+                    <button onclick="selectMeaningBtn(this, '彘')" class="meaning-btn btn-shadow w-full bg-white border-[3px] md:border-4 border-slate-200 text-lg md:text-2xl font-bold py-3 md:py-5 px-4 md:px-6 rounded-xl md:rounded-2xl hover:border-amber-400 transition-all text-left flex items-center">
+                        <span class="bg-slate-100 px-2 md:px-3 py-1 rounded-lg mr-3 text-slate-500 flex-shrink-0">D</span> <span class="flex-grow">豬 (名詞)</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="worksheet-success" class="text-center text-lg md:text-2xl font-bold text-emerald-600 bg-emerald-50 py-2 md:py-3 rounded-xl border border-emerald-200 opacity-0 transition-opacity mt-4 lg:mt-0">
+                🎉 太棒了！全對！
+            </div>
+        </div>
+
+    </div>
+
+    <div class="w-full bg-slate-100 border-t border-slate-300 px-4 md:px-8 py-3 md:py-5 flex items-center justify-between z-10 shrink-0">
+        <div class="text-xs md:text-sm text-slate-500 font-medium hidden sm:block">
+            <span>💡 可使用鍵盤左右方向鍵 ◀ ▶ 切換</span>
+        </div>
+        
+        <div class="flex items-center justify-between w-full sm:w-auto sm:justify-end space-x-3 md:space-x-6">
+            <button onclick="prevSlide()" id="prev-btn" class="bg-slate-300 hover:bg-slate-400 text-slate-700 font-bold px-4 md:px-6 py-2 md:py-3 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed text-sm md:text-lg flex-1 sm:flex-none">
+                <i class="fa-solid fa-arrow-left md:mr-2"></i> <span class="hidden md:inline">上一頁</span>
+            </button>
+            <span class="text-lg md:text-xl font-black text-slate-600 w-12 md:w-20 text-center shrink-0" id="slide-num">1 / 7</span>
+            <button onclick="nextSlide()" id="next-btn" class="btn-shadow bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 md:px-6 py-2 md:py-3 rounded-xl transition-all text-sm md:text-lg flex-1 sm:flex-none text-center">
+                <span class="hidden md:inline">下一頁</span> <i class="fa-solid fa-arrow-right md:ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 7;
+
+    function showSlide(index) {
+        document.querySelectorAll('.slide-content').forEach(slide => {
+            slide.classList.add('hidden');
+        });
+        
+        const targetSlide = document.getElementById(`slide-${index}`);
+        if(targetSlide) {
+            targetSlide.classList.remove('hidden');
+        }
+
+        document.getElementById('slide-num').innerText = `${index} / ${totalSlides}`;
+
+        document.querySelectorAll('.progress-step').forEach(step => {
+            const stepNum = parseInt(step.getAttribute('data-step'));
+            if(stepNum === index) {
+                step.classList.add('opacity-100', 'text-blue-400', 'font-bold');
+                step.classList.remove('opacity-40');
+                step.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            } else {
+                step.classList.remove('text-blue-400', 'font-bold');
+                step.classList.add('opacity-40');
+            }
+        });
+
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        
+        prevBtn.disabled = index === 1;
+        
+        if (index === totalSlides) {
+            nextBtn.innerHTML = '<span class="hidden md:inline">重播</span> <i class="fa-solid fa-arrows-rotate md:ml-2"></i>';
+            nextBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            nextBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        } else {
+            nextBtn.innerHTML = '<span class="hidden md:inline">下一頁</span> <i class="fa-solid fa-arrow-right md:ml-2"></i>';
+            nextBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+            nextBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+        }
+    }
+
+    function nextSlide() {
+        if(currentSlide < totalSlides) {
+            currentSlide++;
+        } else {
+            currentSlide = 1; 
+        }
+        showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+        if(currentSlide > 1) {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if(event.key === 'ArrowRight' || event.key === ' ') {
+            nextSlide();
+        } else if(event.key === 'ArrowLeft') {
+            prevSlide();
+        }
+    });
+
+    // 情緒選擇回饋
+    function selectEmotion(type, btnElement) {
+        document.querySelectorAll('.emotion-btn').forEach(btn => {
+            btn.classList.remove('border-red-500', 'bg-red-50', 'border-blue-500', 'bg-blue-50', 'border-amber-500', 'bg-amber-50', 'border-slate-500', 'bg-slate-100');
+        });
+        const feedback = document.getElementById('emotion-feedback');
+        
+        if(type === 'angry') {
+            btnElement.classList.add('border-red-500', 'bg-red-50');
+            feedback.innerHTML = '<span class="text-red-600"><i class="fa-solid fa-fire mr-1"></i> 生氣！不受尊重。</span>';
+        } else if(type === 'sad') {
+            btnElement.classList.add('border-blue-500', 'bg-blue-50');
+            feedback.innerHTML = '<span class="text-blue-600"><i class="fa-solid fa-droplet mr-1"></i> 傷心。感覺被騙。</span>';
+        } else if(type === 'mistrust') {
+            btnElement.classList.add('border-amber-500', 'bg-amber-50');
+            feedback.innerHTML = '<span class="text-amber-600"><i class="fa-solid fa-eye-slash mr-1"></i> 懷疑。不再輕易相信。</span>';
+        } else if(type === 'whatever') {
+            btnElement.classList.add('border-slate-500', 'bg-slate-100');
+            feedback.innerHTML = '<span class="text-slate-600"><i class="fa-solid fa-face-meh mr-1"></i> 冷漠。家長失信的可怕後果。</span>';
+        }
+    }
+
+    // 故事地圖翻牌
+    function revealPlot(step, cardElement) {
+        const hiddenText = cardElement.querySelector('.plot-hidden-text');
+        const revealedText = cardElement.querySelector('.plot-revealed-text');
+        
+        if(cardElement.classList.contains('border-blue-400')) {
+            cardElement.classList.remove('border-blue-400', 'bg-blue-50/50');
+            if(hiddenText) hiddenText.classList.remove('hidden');
+            if(revealedText) revealedText.classList.add('hidden');
+        } else {
+            cardElement.classList.add('border-blue-400', 'bg-blue-50/50');
+            if(hiddenText) hiddenText.classList.add('hidden');
+            if(revealedText) revealedText.classList.remove('hidden');
+        }
+    }
+
+    // 動畫劇場邏輯
+    function playScene(sceneNum) {
+        const mom = document.getElementById('char-mom');
+        const boy = document.getElementById('char-boy');
+        const dad = document.getElementById('char-dad');
+        const pig = document.getElementById('prop-pig');
+        const momBubble = document.getElementById('bubble-mom');
+        const dadBubble = document.getElementById('bubble-dad');
+        
+        pig.innerHTML = '🐖';
+        boy.innerHTML = '👦';
+        boy.classList.remove('scale-125', 'animate-bounce-small');
+        
+        const isMobile = window.innerWidth < 768;
+        
+        if(sceneNum === 1) {
+            mom.style.left = isMobile ? '35%' : '40%';
+            mom.style.transform = 'scaleX(1)';
+            boy.style.opacity = '1';
+            boy.style.left = isMobile ? '15%' : '25%';
+            boy.classList.add('animate-bounce-small'); 
+            dad.style.right = '-30%';
+            pig.style.opacity = '0';
+            momBubble.style.opacity = '0';
+            dadBubble.style.opacity = '0';
+        } else if (sceneNum === 2) {
+            boy.classList.remove('animate-bounce-small');
+            mom.style.left = isMobile ? '30%' : '35%'; 
+            mom.style.transform = 'scaleX(-1)'; 
+            momBubble.style.opacity = '1';
+            setTimeout(() => { 
+                pig.style.opacity = '1'; 
+                pig.style.left = isMobile ? '70%' : '60%'; 
+            }, 600); 
+        } else if (sceneNum === 3) {
+            mom.style.transform = 'scaleX(1)';
+            momBubble.style.opacity = '0';
+            dad.style.right = isMobile ? '10%' : '20%'; 
+            dadBubble.style.opacity = '1';
+        } else if (sceneNum === 4) {
+            dadBubble.style.opacity = '0';
+            pig.innerHTML = '🍖'; 
+            pig.classList.add('animate-bounce-small');
+            boy.innerHTML = '👦💡'; 
+            boy.classList.add('scale-125');
+        }
+    }
+
+    // 互動工作紙配對遊戲
+    let currentSelectedWord = null;
+    let matchedCount = 0;
+    
+    function selectWordBtn(btn, word) {
+        if(btn.classList.contains('matched')) return; 
+        
+        document.querySelectorAll('.word-btn:not(.matched)').forEach(b => {
+            b.classList.remove('border-blue-500', 'bg-blue-50', 'scale-105');
+            b.classList.add('border-slate-200');
+        });
+        
+        btn.classList.remove('border-slate-200');
+        btn.classList.add('border-blue-500', 'bg-blue-50', 'scale-105');
+        currentSelectedWord = { btn: btn, word: word };
+    }
+    
+    function selectMeaningBtn(btn, wordToMatch) {
+        if(btn.classList.contains('matched')) return; 
+        if(!currentSelectedWord) return; 
+        
+        if(currentSelectedWord.word === wordToMatch) {
+            btn.classList.remove('border-slate-200', 'hover:border-amber-400');
+            btn.classList.add('border-emerald-500', 'bg-emerald-100', 'matched', 'text-emerald-800', 'pointer-events-none');
+            
+            currentSelectedWord.btn.classList.remove('border-blue-500', 'bg-blue-50', 'scale-105');
+            currentSelectedWord.btn.classList.add('border-emerald-500', 'bg-emerald-100', 'matched', 'text-emerald-800', 'pointer-events-none');
+            
+            btn.innerHTML += '<i class="fa-solid fa-circle-check ml-auto text-xl md:text-3xl"></i>';
+            currentSelectedWord.btn.innerHTML += ' <i class="fa-solid fa-circle-check text-lg md:text-xl ml-1 md:ml-2"></i>';
+            
+            currentSelectedWord = null;
+            matchedCount++;
+            
+            if(matchedCount === 4) {
+                document.getElementById('worksheet-success').classList.remove('opacity-0');
+            }
+        } else {
+            btn.classList.add('border-red-500', 'bg-red-50', 'animate-shake');
+            setTimeout(() => {
+                btn.classList.remove('border-red-500', 'bg-red-50', 'animate-shake');
+            }, 400);
+        }
+    }
+</script>
+</body>
+</html>
